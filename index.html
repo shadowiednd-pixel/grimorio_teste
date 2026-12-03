@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grimório Digital • Tarot, Oráculos & Bruxaria</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <span class="moon-icon">🌙</span>
+      <div>
+        <h1>Grimório de Estudos</h1>
+        <p>Tarot • Loputyn Oracle • Oráculo das Deusas • Vertentes</p>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="anotacoes">🔮 Oráculo de Notas</button>
+      <button class="tab-btn" data-tab="biblioteca">🃏 Biblioteca de Cartas</button>
+      <button class="tab-btn" data-tab="pratica">✨ Simulador de Tiragem</button>
+      <button class="tab-btn" data-tab="vertentes">🌿 Vertentes & Correspondências</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ABA 1: PÁGINA DE ANOTAÇÕES-ORÁCULO -->
+    <section id="anotacoes" class="tab-content active">
+      <div class="oracle-box">
+        <h2>Consultar o Grimório</h2>
+        <p class="subtitle">Sorteie uma anotação antiga ou pergunta-chave para refletir no momento.</p>
+        <button id="drawNoteBtn" class="btn-primary">✦ Tirar uma Mensagem das Minhas Notas</button>
+        
+        <div id="drawnNoteDisplay" class="drawn-card hidden">
+          <span id="drawnNoteTag" class="badge"></span>
+          <h3 id="drawnNoteTitle"></h3>
+          <p id="drawnNoteBody"></p>
+          <small id="drawnNoteDate"></small>
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <!-- Formulário de Nova Nota -->
+        <form id="noteForm" class="card-panel">
+          <h3>Nova Anotação / Registro</h3>
+          <label>Título ou Intenção
+            <input type="text" id="noteTitle" placeholder="Ex: Reflexão sobre A Lua ou Pergunta do dia..." required />
+          </label>
+          <div class="row">
+            <label>Contexto / Baralho
+              <select id="noteDeck">
+                <option value="Tarot">Tarot</option>
+                <option value="Loputyn Oracle">Loputyn Oracle</option>
+                <option value="Oráculo das Deusas">Oráculo das Deusas</option>
+                <option value="Vertentes">Vertentes & Bruxaria</option>
+                <option value="Livre">Anotação Livre / Sinais</option>
+              </select>
+            </label>
+            <label>Tags (separadas por vírgula)
+              <input type="text" id="noteTags" placeholder="#sombra, #intuição, #tiragem" />
+            </label>
+          </div>
+          <label>Conteúdo / Percepção
+            <textarea id="noteContent" rows="5" placeholder="Escreva seus estudos, mensagens ou sentimentos..." required></textarea>
+          </label>
+          <button type="submit" class="btn-primary">Salvar no Grimório</button>
+        </form>
+
+        <!-- Lista e Busca de Notas -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h3>Caderno de Campo</h3>
+            <select id="filterNoteDeck">
+              <option value="all">Todos os contextos</option>
+              <option value="Tarot">Tarot</option>
+              <option value="Loputyn Oracle">Loputyn Oracle</option>
+              <option value="Oráculo das Deusas">Oráculo das Deusas</option>
+              <option value="Vertentes">Vertentes & Bruxaria</option>
+              <option value="Livre">Livre</option>
+            </select>
+          </div>
+          <input type="search" id="searchNotes" placeholder="Buscar por palavra ou #tag..." class="search-input" />
+          <div id="notesList" class="notes-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: BIBLIOTECA DE CARTAS -->
+    <section id="biblioteca" class="tab-content">
+      <div class="filter-bar">
+        <div class="deck-selector">
+          <button class="deck-btn active" data-deck="all">Todos (3 Decks)</button>
+          <button class="deck-btn" data-deck="Tarot">Tarot (78)</button>
+          <button class="deck-btn" data-deck="Loputyn Oracle">Loputyn (36)</button>
+          <button class="deck-btn" data-deck="Oráculo das Deusas">Deusas (44)</button>
+        </div>
+        <input type="search" id="searchCards" placeholder="Buscar carta, palavra-chave, elemento ou tema..." class="search-input" />
+      </div>
+      <div id="cardsGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- ABA 3: SIMULADOR DE TIRAGEM EM CAMADAS -->
+    <section id="pratica" class="tab-content">
+      <div class="card-panel center-box">
+        <h2>Treino de Leitura Intuitiva</h2>
+        <p class="subtitle">Sorteie cartas com os significados ocultos, interprete pelo nome/imagem física e revele depois.</p>
+        <div class="btn-group">
+          <button id="simSingleBtn" class="btn-primary">Carta do Dia (Aleatória)</button>
+          <button id="simThreeDecksBtn" class="btn-secondary">Tiragem em Camadas (Tarot + Loputyn + Deusa)</button>
+        </div>
+        <button id="revealSimBtn" class="btn-outline hidden">👁️ Revelar Significados</button>
+      </div>
+      <div id="simResults" class="cards-grid"></div>
+    </section>
+
+    <!-- ABA 4: VERTENTES & CORRESPONDÊNCIAS -->
+    <section id="vertentes" class="tab-content">
+      <div class="grid-two">
+        <div class="card-panel">
+          <h3>Mapa Rápido das Vertentes</h3>
+          <div class="study-item">
+            <h4>🌿 Bruxaria Natural / Verde</h4>
+            <p>Foco na conexão direta com a natureza, ciclos da Terra, ervas, cristais e magia cotidiana, sem dogmas rígidos.</p>
+          </div>
+          <div class="study-item">
+            <h4>🕯️ Bruxaria Tradicional</h4>
+            <p>Baseada no folclore regional, ancestralidade, trabalho com espíritos da terra e saberes históricos locais.</p>
+          </div>
+          <div class="study-item">
+            <h4>🌕 Wicca</h4>
+            <p>Religião neopagã estruturada na dualidade Deusa e Deus, celebração dos 8 Sabás (Roda do Ano) e 13 Esbás.</p>
+          </div>
+          <div class="study-item">
+            <h4>🌀 Bruxaria Eclética & do Caos</h4>
+            <p>Combina práticas de diversas culturas conforme afinidade pessoal; na magia do caos, a crença e a intenção são ferramentas flexíveis.</p>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h3>Correspondências & Consagração Simples</h3>
+          <div class="study-item">
+            <h4>🔥 Os 4 Elementos & Naipes do Tarot</h4>
+            <ul>
+              <li><strong>Fogo (Paus):</strong> Ação, vontade, criatividade, impulso.</li>
+              <li><strong>Água (Copas):</strong> Emoções, intuição, vínculos, sonhos.</li>
+              <li><strong>Ar (Espadas):</strong> Mente, clareza, comunicação, conflitos.</li>
+              <li><strong>Terra (Ouros):</strong> Matéria, corpo, trabalho, estabilidade.</li>
+            </ul>
+          </div>
+          <div class="study-item">
+            <h4>🙌 Consagração sem Acessórios</h4>
+            <p>1. Lave as mãos com água corrente. 2. Dê 3 batidinhas no maço para zerar. 3. Sopre suavemente sobre as bordas. 4. Segure entre as palmas e declare sua intenção de clareza e estudo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
